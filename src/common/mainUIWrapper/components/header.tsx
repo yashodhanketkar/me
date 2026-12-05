@@ -1,75 +1,19 @@
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
-import {
-  AppBar,
-  Box,
-  Checkbox,
-  Container,
-  Toolbar,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from '@mui/material';
-import { useContext } from 'react';
-
-import { ThemeModeContext } from '@/context/theme';
-
-import { Navbar } from './navbar/bar';
-import { NavDrawer } from './navbar/drawer';
+import { Navbar as DesktopNav } from "./navbar/bar";
+import { Navbar as MobileNav } from "./navbar/drawer";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 
 export const Header = (): React.ReactElement => {
-  const isMobile = useMediaQuery('(max-width:600px)');
+  const isMobile = useIsMobile();
 
   return (
-    <Container maxWidth={false} disableGutters>
-      <AppBar
-        sx={{
-          backgroundColor: 'transparent',
-          color: (theme) => (theme.palette.mode === 'light' ? 'black' : 'white'),
-          boxShadow: 'none',
-          displayPrint: 'none',
-        }}
-        position="static"
-      >
-        <Toolbar>
-          <Typography
-            sx={{
-              fontWeight: 700,
-              fontFamily: 'Dancing Script',
-              ':hover': { color: (theme) => (theme.palette.mode === 'dark' ? 'red' : 'inherit') },
-            }}
-            variant="h5"
-            component={'a'}
-            href="/"
-            noWrap
-            className="font-dancingScript"
-          >
-            Yashodhan
-          </Typography>
-          <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: { xs: 'end', sm: 'center' } }}>
-            {isMobile ? <NavDrawer /> : <Navbar />}
-          </Box>
-          <ThemeSwitch />
-        </Toolbar>
-      </AppBar>
-    </Container>
-  );
-};
+    <header className="sticky top-0 z-50  w-full border-b-2 border-foreground/5 px-4 py-2 shadow-lg shadow-black/15 bg-muted backdrop-blur-sm">
+      <div className="container mx-auto flex flex-row items-center gap-2">
+        <p className="font-bold text-2xl text-foreground font-script">Yashodhan</p>
 
-export const ThemeSwitch = (): React.ReactElement => {
-  const themeMode = useContext(ThemeModeContext);
-  const {
-    palette: { mode },
-  } = useTheme();
-
-  return (
-    <Checkbox
-      checked={mode === 'dark'}
-      onChange={themeMode.toggleThemeMode}
-      checkedIcon={<DarkModeIcon />}
-      icon={<LightModeIcon />}
-      aria-label="Switch between dark and light mode"
-      sx={{ color: 'orange', '&.Mui-checked': { color: 'inherit' } }}
-    />
+        <div className="ml-auto flex items-center gap-2">
+          {isMobile ? <MobileNav /> : <DesktopNav />}
+        </div>
+      </div>
+    </header>
   );
 };

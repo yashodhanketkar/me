@@ -1,76 +1,70 @@
-import { Box, Grid, Link, Paper, Typography } from '@mui/material';
-import { AiFillGithub, AiOutlineMail } from 'react-icons/ai';
-import { FaOrcid } from 'react-icons/fa';
-import type { IconType } from 'react-icons/lib';
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Mail, CircleUserRound, Code } from "lucide-react";
+import type { IconType } from "react-icons/lib";
 
-type Social = { link: string; Icon: IconType; app: boolean };
+type Social = { link: string; Icon: IconType; app: boolean; label: string };
 const socials: Social[] = [
   {
-    link: 'mailto:kykyashodhan@gmail.com',
-    Icon: AiOutlineMail,
+    link: "mailto:kykyashodhan@gmail.com",
+    Icon: Mail,
     app: true,
+    label: "Email",
   },
   {
-    link: 'https://github.com/yashodhanketkar',
-    Icon: AiFillGithub,
+    link: "https://github.com/yashodhanketkar",
+    Icon: Code,
     app: false,
+    label: "GitHub",
   },
   {
-    link: 'https://orcid.org/0000-0003-1441-3247',
-    Icon: FaOrcid,
+    link: "https://orcid.org/0000-0003-1441-3247",
+    Icon: CircleUserRound,
     app: false,
+    label: "Orcid",
   },
 ];
 
-export const Footer = (): React.ReactElement => {
+const currentYear = new Date().getFullYear();
+
+export const Footer = () => {
   return (
-    <Paper sx={{ displayPrint: 'none' }}>
-      <Grid spacing={1} padding={1} container>
-        <Grid size={{ xs: 12, sm: 6 }}>
-          <FooterSocials />
-        </Grid>
-        <Grid size={{ xs: 12 }}>
-          <FooterInfo />
-        </Grid>
-      </Grid>
-    </Paper>
+    <footer className="w-full border-t bg-background text-foreground">
+      <div className="mx-auto flex max-w-7xl flex-col md:items-center justify-between gap-6 px-8 py-6 md:flex-row">
+        <div className="font-script text-2xl font-bold">Yashodhan</div>
+        <FooterSocials />
+        <FooterInfo />
+      </div>
+    </footer>
   );
 };
 
-const SocialFactory = ({ social }: { social: Social }): React.ReactElement => {
-  const { link, app, Icon } = social;
+const SocialFactory = ({ social }: { social: Social }) => {
+  const { label, link, app, Icon } = social;
 
   return (
-    <Link
+    <a
       href={link}
-      sx={{
-        color: (theme) => (theme.palette.mode === 'dark' ? 'white' : 'black'),
-        ':hover': { color: (theme) => (theme.palette.mode === 'dark' ? 'red' : 'inherit') },
-      }}
-      target={app ? '_top' : '_blank'}
-      rel={'noreferer noppener nofollower'}
+      aria-label={label}
+      target={app ? undefined : "_blank"}
+      rel={app ? undefined : "noreferrer noopener nofollow"}
+      className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
     >
-      <Icon size={24} />
-    </Link>
+      <Icon className="h-4 w-4" />
+    </a>
   );
 };
 
-export const FooterSocials = (): React.ReactElement => {
+export const FooterSocials = () => {
   return (
-    <Box display={'inline-flex'} gap={1}>
+    <div className="inline-flex items-center gap-1">
       {socials.map((social) => (
         <SocialFactory key={social.link} social={social} />
       ))}
-    </Box>
+    </div>
   );
 };
 
-const currentYear = new Date().getFullYear();
-
-export const FooterInfo = (): React.ReactElement => {
-  return (
-    <Box sx={{ width: '100%', textAlign: 'center' }}>
-      <Typography variant="caption">{currentYear} © Yashodhan Ketkar</Typography>
-    </Box>
-  );
+export const FooterInfo = () => {
+  return <p className="text-xs text-muted-foreground">{currentYear} © Yashodhan Ketkar</p>;
 };

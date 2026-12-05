@@ -1,60 +1,36 @@
-import { Box, Link, useTheme } from '@mui/material';
-import type { PaletteMode } from '@mui/material/styles';
-import { useLocation } from 'react-router-dom';
-import { Link as RouterLink } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { navs, type nav } from "./navs";
+import { ThemeDropDown } from "./theme";
 
-import { type nav, navs } from './navs';
-
-const NavFactory = (props: { nav: nav; pathname: string; mode: PaletteMode }) => {
-  const {
-    nav: { link, name },
-    pathname,
-    mode,
-  } = props;
-
+export const Navbar = () => {
   return (
-    <Link
-      sx={{
-        ':hover': {
-          ':first-letter': {
-            fontWeight: 700,
-            color: mode === 'dark' ? 'red' : 'black',
-          },
-        },
-        color: pathname === link && mode === 'dark' ? 'red' : 'inherit',
-        textDecoration: 'none',
-      }}
-      component={RouterLink}
-      to={link}
-    >
-      {name}
-    </Link>
+    <div className="inline-flex gap-1 items-center">
+      <NavigationMenu>
+        <NavigationMenuList>
+          {navs.map((nav) => (
+            <NavFactory key={nav.name + nav.link} name={nav.name} link={nav.link} />
+          ))}
+        </NavigationMenuList>
+      </NavigationMenu>
+      <ThemeDropDown />
+    </div>
   );
 };
 
-export const Navbar = (): React.ReactElement => {
-  const {
-    palette: { mode },
-  } = useTheme();
-  const { pathname } = useLocation();
-
+const NavFactory = ({ name, link }: nav) => {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        gap: { sm: 2, lg: 5 },
-        paddingX: 2,
-        paddingY: 1,
-        borderRadius: 20,
-        backgroundColor: mode === 'light' ? 'rgb(0, 0, 0, 0.05)' : 'transparent',
-        ':hover': {
-          boxShadow: mode === 'light' ? '0px 0px 2px 2px #00000011' : 'none',
-        },
-      }}
-    >
-      {navs.map((nav) => (
-        <NavFactory key={nav.link} nav={nav} pathname={pathname} mode={mode} />
-      ))}
-    </Box>
+    <NavigationMenuItem>
+      <NavigationMenuLink
+        className={navigationMenuTriggerStyle()}
+        render={<NavLink to={link}>{name}</NavLink>}
+      />
+    </NavigationMenuItem>
   );
 };
