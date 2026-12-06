@@ -1,27 +1,27 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Mail, CircleUserRound, Code } from "lucide-react";
-import type { IconType } from "react-icons/lib";
+import { Link } from "react-router-dom";
+import { SiteIcon } from "../icon";
 
-type Social = { link: string; Icon: IconType; app: boolean; label: string };
+type Social = { link: string; app: boolean; label: string; iconpath?: string };
 const socials: Social[] = [
   {
     link: "mailto:kykyashodhan@gmail.com",
-    Icon: Mail,
     app: true,
     label: "Email",
+    iconpath: "/images/logo/gmail.svg",
   },
   {
     link: "https://github.com/yashodhanketkar",
-    Icon: Code,
     app: false,
     label: "GitHub",
+    iconpath: "/images/logo/github.svg",
   },
   {
     link: "https://orcid.org/0000-0003-1441-3247",
-    Icon: CircleUserRound,
     app: false,
     label: "Orcid",
+    iconpath: "/images/logo/orcid.svg",
   },
 ];
 
@@ -29,42 +29,67 @@ const currentYear = new Date().getFullYear();
 
 export const Footer = () => {
   return (
-    <footer className="w-full border-t bg-background text-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col md:items-center justify-between gap-6 px-8 py-6 md:flex-row">
-        <div className="font-script text-2xl font-bold">Yashodhan</div>
-        <FooterSocials />
+    <footer className="w-full border-t bg-muted/25 z-10 text-foreground backdrop-blur-2xl">
+      <div className="mx-auto flex max-w-7xl flex-col md:items-center justify-between gap-2 px-8 py-2">
+        <div className="mx-auto w-full flex flex-col md:flex-row justify-between border-black/5 border-b p-4">
+          <div className="flex flex-col">
+            <div className="font-script text-2xl font-bold inline-flex gap-2">
+              <SiteIcon />
+              Yashodhan
+            </div>
+            <span className="text-xs text-muted-foreground px-2">
+              Web &amp; Cybersecurity Consultant
+            </span>
+          </div>
+          <FooterLinks />
+          <FooterSocials />
+        </div>
         <FooterInfo />
       </div>
     </footer>
   );
 };
 
-const SocialFactory = ({ social }: { social: Social }) => {
-  const { label, link, app, Icon } = social;
-
+const FooterLinks = () => {
   return (
-    <a
-      href={link}
+    <div className="flex flex-col text-sm text-muted-foreground gap-1">
+      <p className="text-white font-semibold">Other Pages</p>
+      <Link to="/">Home</Link>
+      <Link to="/projects">Projects</Link>
+      <Link to="/research">Research</Link>
+      <Link to="/resume">Resume</Link>
+    </div>
+  );
+};
+
+const SocialFactory = ({ label, link, app, iconpath }: Social) => {
+  return (
+    <Link
+      to={link}
       aria-label={label}
       target={app ? undefined : "_blank"}
       rel={app ? undefined : "noreferrer noopener nofollow"}
       className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
     >
-      <Icon className="h-4 w-4" />
-    </a>
+      <img src={iconpath} className="h-4 w-4 dark:invert" />
+    </Link>
   );
 };
 
 export const FooterSocials = () => {
   return (
-    <div className="inline-flex items-center gap-1">
+    <div className="inline-flex items-center space-x-1">
       {socials.map((social) => (
-        <SocialFactory key={social.link} social={social} />
+        <SocialFactory key={social.link} {...social} />
       ))}
     </div>
   );
 };
 
 export const FooterInfo = () => {
-  return <p className="text-xs text-muted-foreground">{currentYear} © Yashodhan Ketkar</p>;
+  return (
+    <p className="text-xs text-muted-foreground my-2">
+      {currentYear} © Yashodhan Ketkar. All rights reserved.
+    </p>
+  );
 };

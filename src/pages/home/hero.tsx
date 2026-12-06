@@ -1,87 +1,56 @@
-import { Box, IconButton, Stack, Typography } from '@mui/material';
-import { AiFillGithub, AiFillLinkedin, AiFillYoutube } from 'react-icons/ai';
-import type { IconType } from 'react-icons/lib';
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type ProfileLinkType = {
+  label: string;
   link: string;
-  Icon: IconType;
-  color: string;
-  hovercolor: string;
+  iconPath: string;
 };
 
 const profileLinks: ProfileLinkType[] = [
   {
-    link: 'https://github.com/yashodhanketkar',
-    Icon: AiFillGithub,
-    color: 'black',
-    hovercolor: '#444444',
+    label: "GitHub",
+    link: "https://github.com/yashodhanketkar",
+    iconPath: "/images/logo/github.svg",
   },
   {
-    link: 'https://www.linkedin.com/in/yashodhanketkar/',
-    Icon: AiFillLinkedin,
-    color: 'blue',
-    hovercolor: '#0000bb',
+    label: "LinkedIn",
+    link: "https://www.linkedin.com/in/yashodhanketkar/",
+    iconPath: "/images/logo/linkedin.svg",
   },
   {
-    link: 'https://www.youtube.com/@yashodhanketkar',
-    Icon: AiFillYoutube,
-    color: 'red',
-    hovercolor: '#bb0000',
+    label: "Youtube",
+    link: "https://www.youtube.com/@yashodhanketkar",
+    iconPath: "/images/logo/youtube.svg",
   },
 ];
 
 export const Hero = () => {
   return (
-    <Box
-      sx={{
-        borderRadius: { xs: 2, md: 4 },
-        marginTop: 24,
-        marginBottom: { xs: 6, lg: 12 },
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
-    >
-      <Stack gap={1}>
-        <Typography
-          fontSize={{ xs: 40, sm: 52, md: 60, lg: 72 }}
-          fontWeight={500}
-          textAlign={{ xs: 'left', lg: 'center' }}
-        >
-          Yashodhan Ketkar
-        </Typography>
-        <Typography fontFamily="Comfortaa" fontSize={{ xs: 20, md: 28 }} marginBottom={0.25}>
-          {"Hello, I'm software developer and researcher."}
-        </Typography>
-        <Stack
-          justifyContent={{ xs: 'inherit', md: 'center' }}
-          alignItems="center"
-          gap={2}
-          direction="row"
-        >
-          {profileLinks.map((profileLink) => (
-            <ProfileButton key={profileLink.link} {...profileLink} />
-          ))}
-        </Stack>
-      </Stack>
-    </Box>
+    <div className="max-w-3xl mx-auto py-16 text-center px-2 md:px-8 md:pt-48 md:pb-24 md:text-left">
+      <h1 className="text-4xl font-medium tracking-tight">Yashodhan Ketkar</h1>
+      <p className="my-3 text-lg text-muted-foreground">
+        Web developer &amp; IT auditor specializing in FinTech cybersecurity.
+      </p>
+      <div className="flex items-center justify-center md:justify-start gap-2 mt-4 w-full">
+        {profileLinks.map((profileLink) => (
+          <ProfileButton key={profileLink.link} {...profileLink} />
+        ))}
+      </div>
+    </div>
   );
 };
 
-const ProfileButton = ({ link, Icon, color, hovercolor }: ProfileLinkType) => {
+const ProfileButton = ({ label, link, iconPath }: ProfileLinkType) => {
   return (
-    <IconButton
-      sx={{
-        color: (theme) => (theme.palette.mode === 'dark' ? 'black' : 'white'),
-        backgroundColor: (theme) => (theme.palette.mode === 'light' ? color : 'white'),
-        ':hover': {
-          backgroundColor: (theme) => (theme.palette.mode === 'dark' ? 'red' : hovercolor),
-          color: 'white',
-        },
-      }}
+    <a
       href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className={cn(buttonVariants({ variant: "outline", size: "icon-lg" }))}
     >
-      <Icon />
-    </IconButton>
+      <img src={iconPath} alt={label} className="h-4 w-4 dark:invert" />
+    </a>
   );
 };

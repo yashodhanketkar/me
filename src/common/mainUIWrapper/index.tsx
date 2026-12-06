@@ -1,11 +1,13 @@
+import { PageGridSpotlight } from "../spotlight";
 import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 
 const MainUIWrapper = ({ children }: { children: React.ReactNode }): React.ReactElement => {
   return (
-    <div className="min-h-screen w-screen flex flex-col justify-between">
+    <div className="min-h-screen w-full flex flex-col antialiased">
       <Header />
-      <main className="mb-auto container">{children}</main>
+      <PageGridSpotlight />
+      <main className="flex-1 w-full">{children}</main>
       <Footer />
     </div>
   );

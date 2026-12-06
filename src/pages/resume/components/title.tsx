@@ -1,23 +1,12 @@
-import { Stack, Typography } from '@mui/material';
-
 export const ResumeTitle = () => {
   return (
-    <Stack width={'100%'} display={'flex'} alignItems={'center'} spacing={{ xs: 0.1, md: 1 }}>
-      <Typography
-        noWrap
-        variant="h4"
-        sx={{
-          fontSize: {
-            xs: 24,
-            md: 36,
-          },
-        }}
-      >
+    <header className="resume-title flex flex-col items-center text-center space-y-1.5">
+      <h1 className="text-2xl md:text-4xl font-semibold tracking-tight text-foreground font-comf">
         Yashodhan Ketkar
-      </Typography>
-      <Typography fontFamily="Comfortaa" variant="subtitle1" textAlign="center">
+      </h1>
+      <p className="font-comf text-sm md:text-base text-muted-foreground">
         Software developer and Researcher
-      </Typography>
-    </Stack>
+      </p>
+    </header>
   );
 };

@@ -1,39 +1,26 @@
-import { Box, Collapse, List, ListItem, ListItemText } from '@mui/material';
-import { useState } from 'react';
-
-import { useGetSkillsQuery } from '@/context/services/resumeService';
-
-import { FeaturedButton, PlaceHolder } from './wrapper';
+import { Badge } from "@/components/ui/badge";
+import { useGetSkillsQuery } from "@/context/services/resumeService";
+import { PlaceHolder, SectionCollapsible } from "./wrapper";
 
 export const Skills = () => {
   const { data, isLoading, isError } = useGetSkillsQuery();
-  const [open, setOpen] = useState(false);
 
   if (isLoading) return <PlaceHolder holderFor="Skills" />;
   if (isError || !data?.length) return null;
 
   return (
-    <Box sx={{ borderRadius: { xs: 2, md: 4 } }}>
-      <FeaturedButton name="SKILLS" open={open} setOpen={setOpen} />
-      <Collapse in={open} timeout={'auto'} unmountOnExit>
-        <Box>
-          <List
-            dense
-            sx={{
-              columnCount: { xs: 1, md: 2, lg: 4, xl: 6 },
-              columnGap: 4,
-              width: '100%',
-              padding: 2,
-            }}
+    <SectionCollapsible name="Skills" count={data.length} defaultOpen={false}>
+      <div className="flex flex-wrap gap-2 rounded-xl border border-border/80 bg-card/70 backdrop-blur-sm p-4">
+        {data.map((skill) => (
+          <Badge
+            key={skill.id}
+            variant="outline"
+            className="rounded-lg bg-background/80 px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors hover:border-amber-500/50 dark:hover:border-emerald-500/50 hover:text-foreground"
           >
-            {data.map((s) => (
-              <ListItem key={s.id} sx={{ display: 'inline-block', width: '100%' }}>
-                <ListItemText primary={s.name} />
-              </ListItem>
-            ))}
-          </List>
-        </Box>
-      </Collapse>
-    </Box>
+            {skill.name}
+          </Badge>
+        ))}
+      </div>
+    </SectionCollapsible>
   );
 };

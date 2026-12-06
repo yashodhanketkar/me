@@ -1,110 +1,77 @@
-import { Avatar, Grid, Typography } from '@mui/material';
-import { FaGithub, FaGlobe, FaLink, FaLinkedin, FaOrcid } from 'react-icons/fa';
+import { cn } from "@/lib/utils";
+import ProfilePicture from "@/assets/photo.jpg";
+import { buttonVariants } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 
-import ProfilePicture from '@/assets/photo.jpg';
-import type { Social } from '@/config/type';
+type SocialItem = {
+  name: string;
+  type: string;
+  url: string;
+  iconPath: string;
+};
 
-const socialList: Pick<Social, 'name' | 'type' | 'url'>[] = [
+const socialList: SocialItem[] = [
   {
-    name: 'yashodhanketkar',
-    type: 'github',
-    url: 'https://github.com/yashodhanketkar',
+    name: "yashodhanketkar",
+    type: "github",
+    url: "https://github.com/yashodhanketkar",
+    iconPath: "/images/logo/github.svg",
   },
   {
-    name: 'yashodhanketkar',
-    type: 'linkedin',
-    url: 'https://www.linkedin.com/in/yashodhanketkar/',
+    name: "yashodhanketkar",
+    type: "linkedin",
+    url: "https://www.linkedin.com/in/yashodhanketkar/",
+    iconPath: "/images/logo/linkedin.svg",
   },
   {
-    name: '0000-0003-1441-3247',
-    type: 'orcid',
-    url: 'https://orcid.org/0000-0003-1441-3247',
+    name: "0000-0003-1441-3247",
+    type: "orcid",
+    url: "https://orcid.org/0000-0003-1441-3247",
+    iconPath: "/images/logo/orcid.svg",
   },
   {
-    name: 'yashodhanketkar.com',
-    type: 'home',
-    url: 'https://yashodhan-ketkar.web.app',
+    name: "yashodhanketkar.com",
+    type: "home",
+    url: "https://yashodhan-ketkar.web.app",
+    iconPath: "/images/logo/web.svg",
   },
 ];
 
-const socialIcon = (socialType: string) => {
-  switch (socialType) {
-    case 'linkedin':
-      return <FaLinkedin size={24} className="text-[#0077B5] dark:text-inherit" />;
-    case 'github':
-      return <FaGithub size={24} className="text-[#171515] dark:text-inherit" />;
-    case 'orcid':
-      return <FaOrcid size={24} className="text-lime-400 dark:text-inherit" />;
-    case 'home':
-      return <FaGlobe size={24} />;
-    default:
-      return <FaLink size={24} />;
-  }
-};
-
-const SocialLinkFactory = ({ name, type, url }: Pick<Social, 'name' | 'type' | 'url'>) => {
+const SocialLinkFactory = ({ name, type, url, iconPath }: SocialItem) => {
   return (
-    <Typography
-      component="a"
+    <a
       href={url}
       target="_blank"
-      rel="noreferer noopener"
-      display="inline-flex"
-      gap={1}
-      sx={{
-        ':hover': {
-          color: (theme) => (theme.palette.mode === 'dark' ? 'red' : 'inherit'),
-        },
-      }}
+      rel="noreferrer noopener"
+      className={cn(
+        buttonVariants({ variant: "outline", size: "sm" }),
+        "group justify-between h-9 rounded-lg border-border/80 bg-background/50 px-3 text-xs font-medium",
+        "hover:border-amber-500/50 dark:hover:border-emerald-500/50 hover:text-amber-700 dark:hover:text-emerald-400 transition-colors",
+      )}
     >
-      {socialIcon(type)}
-      <Typography>{name}</Typography>
-    </Typography>
+      <span className="inline-flex items-center gap-2 truncate">
+        <img className="h-4 w-4 dark:invert" src={iconPath} alt={type} />
+        <span className="truncate">{name}</span>
+      </span>
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
   );
 };
 
 export const ResumeHeader = () => {
   return (
-    <Grid spacing={2} container>
-      <Grid
-        size={{ xs: 12, md: 4 }}
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          order: { xs: 1, md: 2 },
-        }}
-      >
-        <Avatar
-          sx={{
-            height: {
-              xs: '7rem',
-              md: '10rem',
-            },
-            width: {
-              xs: '7rem',
-              md: '10rem',
-            },
-          }}
-          src={ProfilePicture}
-          alt="yashodhanketkar"
-        >
-          Y
-        </Avatar>
-      </Grid>
-      <Grid
-        size={{ xs: 12, md: 8 }}
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 1,
-          justifyContent: 'center',
-          order: { xs: 2, md: 1 },
-        }}
-      >
+    <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+      <div className="md:col-span-4 flex justify-center order-1 md:order-2">
+        <div className="relative h-28 w-28 md:h-40 md:w-40 overflow-hidden rounded-full border-2 border-amber-500/30 dark:border-emerald-500/30 bg-muted shadow-sm">
+          <img src={ProfilePicture} alt="Yashodhan Ketkar" className="h-full w-full object-cover" />
+        </div>
+      </div>
+
+      <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5 order-2 md:order-1">
         {socialList.map((social) => (
           <SocialLinkFactory key={social.url} {...social} />
         ))}
-      </Grid>
-    </Grid>
+      </div>
+    </div>
   );
 };

@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitch } from "./theme";
+import { SiteIcon } from "../../icon";
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -27,9 +28,12 @@ export const Navbar = () => {
           </Button>
         }
       />
-      <DrawerContent className="w-75">
+      <DrawerContent className="w-75 bg-muted/25 backdrop-blur-xl">
         <DrawerHeader>
-          <DrawerTitle className="font-bold font-script text-2xl">Yashodhan Ketkar</DrawerTitle>
+          <DrawerTitle className="font-bold font-script text-2xl inline-flex gap-2 items-center">
+            <SiteIcon />
+            <span className="text-sm">Yashodhan Ketkar</span>
+          </DrawerTitle>
         </DrawerHeader>
         <div className="flex flex-col gap-4 p-4">
           {navs.map((nav) => (

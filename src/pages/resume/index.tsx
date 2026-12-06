@@ -1,35 +1,27 @@
-import { Card, Container, Divider } from '@mui/material';
-
-import { ResumeEducation } from './components/education';
-import { ResumeExperience } from './components/experience';
-import { ResumeHeader } from './components/header';
-import { ResumeSkills } from './components/skills';
-import { ResumeTitle } from './components/title';
+import { BreadcrumbGen } from "@/components/breadcrumbGen";
+import { ResumeEducation } from "./components/education";
+import { ResumeExperience } from "./components/experience";
+import { ResumeHeader } from "./components/header";
+import { ResumeSkills } from "./components/skills";
+import { ResumeTitle } from "./components/title";
 
 const ResumePage = () => {
   return (
-    <Container sx={{ display: 'flex', justifyContent: 'center' }} disableGutters>
-      <Card
-        sx={{
-          padding: { xs: 2, md: 4 },
-          backgroundColor: (theme) => (theme.palette.mode === 'dark' ? 'inherit' : 'white'),
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 2,
-        }}
-        className="resume-card"
-      >
+    <section className="max-w-5xl mx-auto px-6 py-12">
+      <BreadcrumbGen items={[{ title: "Home", url: "/" }, { title: "Resume" }]} />
+
+      <div className="rounded-2xl border border-border/80 bg-background/70 backdrop-blur-sm p-6 md:p-8 space-y-8">
         <ResumeTitle />
-        <Divider />
+        <hr className="border-border/80" />
         <ResumeHeader />
-        <Divider />
+        <hr className="border-border/80" />
         <ResumeExperience />
-        <Divider />
+        <hr className="border-border/80" />
         <ResumeEducation />
-        <Divider />
+        <hr className="border-border/80" />
         <ResumeSkills />
-      </Card>
-    </Container>
+      </div>
+    </section>
   );
 };
 

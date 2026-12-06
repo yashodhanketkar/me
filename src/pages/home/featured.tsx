@@ -1,7 +1,7 @@
-import { useGetProjectsQuery } from '@/context/services/projectService';
-import { useGetResearchsQuery } from '@/context/services/researchService';
+import { useGetProjectsQuery } from "@/context/services/projectService";
+import { useGetResearchsQuery } from "@/context/services/researchService";
 
-import { FeaturedElement } from './wrapper';
+import { FeaturedElement } from "./wrapper";
 
 export const Projects = () => {
   const { data, isError, isLoading } = useGetProjectsQuery();
