@@ -1,94 +1,114 @@
-import { Box, Stack, Typography, useTheme } from '@mui/material';
-import { DateTime } from 'luxon';
-import { memo, useMemo } from 'react';
-
-import type { Project } from '@/config/type';
+import { useMemo } from "react";
+import { DateTime } from "luxon";
+import { ArrowUpRight, Calendar, ExternalLink, Star } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Project } from "@/config/type";
+import { BreadcrumbGen } from "@/components/breadcrumbGen";
 
 export const ProjectDetails = ({ projectWork }: { projectWork: Project }) => {
-  const {
-    palette: { mode },
-  } = useTheme();
-
   const start = useMemo(() => {
-    const dt = DateTime.fromFormat(projectWork.start, 'dd/MM/yyyy');
-    return dt.isValid ? dt.year : 'Unknown';
+    const dt = DateTime.fromFormat(projectWork.start, "dd/MM/yyyy");
+    return dt.isValid ? dt.year : "Unknown";
   }, [projectWork.start]);
 
   const end = useMemo(() => {
-    const dt = DateTime.fromFormat(projectWork.end, 'dd/MM/yyyy');
-    return dt.isValid ? dt.year : 'Ongoing';
+    const dt = DateTime.fromFormat(projectWork.end, "dd/MM/yyyy");
+    return dt.isValid ? dt.year : "Ongoing";
   }, [projectWork.end]);
 
-  const linkLists = useMemo(
-    () =>
-      projectWork.links?.map((link, i) => (
-        <Box key={link} display="flex" flexDirection="column" justifyContent="center">
-          <LinkRenderer mode={mode} link={link} title={`[${i + 1}] ${link}`} />
-        </Box>
-      )),
-    [projectWork.links, mode],
-  );
-
   return (
-    <Stack
-      sx={{
-        width: { xs: '100%', md: '75%', lg: '60%' },
-        borderRadius: { xs: 2, md: 3 },
-        paddingX: { xs: 2 },
-        gap: 1,
-        marginX: 'auto',
-      }}
-    >
-      <Typography
-        variant="h4"
-        sx={{
-          fontSize: { xs: '1.5rem', md: '2rem', lg: '2.5rem' },
-          fontWeight: 600,
-          textTransform: 'capitalize',
-          textAlign: 'center',
-        }}
-      >
-        {projectWork.name}
-      </Typography>
-      <Typography textAlign="center" variant="subtitle1">
-        {`(${start} - ${end})`}
-      </Typography>
-      <Typography paddingTop={2} variant="body1" sx={{ textAlign: { xs: 'justify', md: 'left' } }}>
-        <Typography variant="overline" fontWeight={600}>
-          Description:
-        </Typography>
-        <br />
-        {projectWork.description}
-      </Typography>
-      <LinkRenderer mode={mode} link={projectWork.source} title="Source" />
-      {linkLists && (
-        <Stack paddingTop={2} spacing={1}>
-          <Typography variant="overline" fontWeight={600}>
-            External links:
-          </Typography>
-          {linkLists}
-        </Stack>
-      )}
-    </Stack>
+    <article className="max-w-5xl mx-auto px-6 py-12">
+      <BreadcrumbGen
+        items={[
+          { title: "Home", url: "/" },
+          { title: "Projects", url: "/projects" },
+          { title: projectWork.name },
+        ]}
+      />
+
+      <div className="rounded-2xl border border-border/80 bg-card/70 backdrop-blur-sm p-6 md:p-8 space-y-6 mt-8">
+        <header className="space-y-3 border-b border-border/80 pb-6">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground capitalize">
+              {projectWork.name}
+            </h1>
+
+            {projectWork.featured && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 dark:bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-emerald-400">
+                <Star className="h-3 w-3 fill-current" />
+                <span>Featured</span>
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              <Calendar className="h-3.5 w-3.5" />
+              <span>
+                {start} — {end}
+              </span>
+            </div>
+
+            {projectWork.source && (
+              <a
+                href={projectWork.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "h-8 gap-2 rounded-lg text-xs",
+                )}
+              >
+                <img
+                  src="/images/logo/github.svg"
+                  alt="GitHub"
+                  className="h-3.5 w-3.5 dark:invert"
+                />
+                <span>View Source</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+              </a>
+            )}
+          </div>
+        </header>
+
+        <section className="space-y-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Overview
+          </h2>
+          <p className="text-sm md:text-base leading-relaxed text-foreground/90 whitespace-pre-line">
+            {projectWork.description}
+          </p>
+        </section>
+
+        {projectWork.links && projectWork.links.length > 0 && (
+          <section className="space-y-3 border-t border-border/80 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              External Links &amp; References
+            </h2>
+            <ul className="space-y-2">
+              {projectWork.links.map((link, i) => (
+                <li key={link}>
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:border-amber-500/50 dark:hover:border-emerald-500/50 hover:text-foreground"
+                  >
+                    <span className="truncate font-mono text-xs">
+                      <span className="mr-2 text-amber-700 dark:text-emerald-400 font-semibold">
+                        [{i + 1}]
+                      </span>
+                      {link}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </article>
   );
 };
-
-const LinkRenderer = memo(
-  ({ mode, link, title }: { mode: string; link: string; title: string }) => {
-    return (
-      <Typography
-        variant="caption"
-        width="fit-content"
-        component="a"
-        color={mode === 'dark' ? 'red' : 'black'}
-        href={link}
-        target="_blank"
-        rel="noopener norefere"
-      >
-        {title}
-      </Typography>
-    );
-  },
-);
-
-LinkRenderer.displayName = 'LinkRenderer';

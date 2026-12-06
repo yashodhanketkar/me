@@ -1,16 +1,19 @@
-import { Provider } from 'react-redux';
+import { Provider } from "react-redux";
 
-import MainUIWrapper from './common';
-import MainRouter from './common/router';
-import { store } from './context/store';
+import MainUIWrapper from "./common";
+import MainRouter from "./common/router";
+import { store } from "./context/store";
+import { ThemeProvider } from "./components/theme-provider";
 
 const App = (): React.ReactElement => {
   return (
-    <Provider store={store}>
-      <MainUIWrapper>
-        <MainRouter />
-      </MainUIWrapper>
-    </Provider>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <Provider store={store}>
+        <MainUIWrapper>
+          <MainRouter />
+        </MainUIWrapper>
+      </Provider>
+    </ThemeProvider>
   );
 };
 

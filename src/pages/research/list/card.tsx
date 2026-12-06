@@ -1,83 +1,85 @@
-import { Box, Paper, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
-import { memo, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-
-import type { Research } from '@/config/type';
-
-import { cardMetaStyle, paperMetaStyle } from '../style';
+import { memo, useMemo } from "react";
+import { ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Research } from "@/config/type";
 
 export const ResearchCard = memo(({ research }: { research: Research }) => {
-  const {
-    palette: { mode },
-  } = useTheme();
-  const isMobile = useMediaQuery('(max-width:600px)');
+  const formattedAuthors = useMemo(() => research.authors.join(", "), [research.authors]);
 
-  const authorList = useMemo(
-    () =>
-      research.authors.map((author: string) => (
-        <Typography variant="subtitle1" key={author}>
-          {author}.
-        </Typography>
-      )),
-    [research.authors],
-  );
-
-  const paperStyle = useMemo(() => paperMetaStyle(mode), [mode]);
   const formattedDate = useMemo(() => research.date.toLowerCase(), [research.date]);
 
   return (
-    <Paper sx={paperStyle}>
-      <Stack gap={1} padding={4}>
-        <Typography
-          sx={{
-            fontFamily: 'serif',
-            fontWeight: 600,
-          }}
-          textTransform="capitalize"
-          variant={isMobile ? 'h6' : 'h5'}
-          width="fit-content"
-          component={Link}
-          to={research.id}
-        >
-          {research.name}
-        </Typography>
-        <Box display="inline-flex" gap={1}>
-          {authorList}
-        </Box>
-        <Box sx={cardMetaStyle}>
-          <Typography variant="subtitle2">{research.journal}</Typography>
-          <Typography variant="subtitle2" textTransform="capitalize">
+    <article
+      className={cn(
+        "group relative flex flex-col justify-between rounded-xl border border-border/80 bg-card/70 backdrop-blur-sm p-5 md:p-6 transition-all",
+        "hover:border-amber-500/50 dark:hover:border-emerald-500/50 hover:shadow-sm",
+      )}
+    >
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge
+            variant="outline"
+            className="rounded-full border-amber-500/30 dark:border-emerald-500/30 bg-amber-500/10 dark:bg-emerald-500/10 text-amber-700 dark:text-emerald-400 font-medium text-xs"
+          >
+            <BookOpen className="mr-1.5 h-3 w-3" />
+            {research.journal}
+          </Badge>
+
+          <span className="font-mono text-xs capitalize text-muted-foreground">
             {formattedDate}
-          </Typography>
-        </Box>
-        <Typography
-          sx={{
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: '2',
-            WebkitBoxOrient: 'vertical',
-          }}
+          </span>
+        </div>
+
+        <div>
+          <Link
+            to={research.id}
+            className="inline-flex items-start gap-1.5 text-lg md:text-xl font-medium tracking-tight text-card-foreground capitalize group-hover:text-amber-700 dark:group-hover:text-emerald-400 transition-colors"
+          >
+            <span>{research.name}</span>
+            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
+          </Link>
+
+          <p className="mt-1 text-xs md:text-sm text-muted-foreground">{formattedAuthors}</p>
+        </div>
+
+        <p
+          title={research.description}
+          className="text-sm leading-relaxed text-muted-foreground line-clamp-2"
         >
           {research.description}
-        </Typography>
-        <Typography
-          component="a"
-          sx={{
-            width: 'fit-content',
-            textDecoration: 'underline',
-            color: mode === 'dark' ? 'red' : 'black',
-            fontStyle: 'oblique',
-          }}
-          href={`https://doi.org/${research.doi}`}
-          target="_blank"
-          rel="noopener noreferrer"
+        </p>
+      </div>
+
+      <div className="mt-5 pt-3 border-t border-border/80 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to={research.id}
+          className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
-          {research.doi}
-        </Typography>
-      </Stack>
-    </Paper>
+          Read abstract →
+        </Link>
+
+        {research.doi && (
+          <a
+            href={`https://doi.org{research.doi}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`DOI ${research.doi}`}
+            title={`Open DOI: ${research.doi}`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "h-8 max-w-full gap-1.5 rounded-lg font-mono text-xs",
+            )}
+          >
+            <span className="truncate">DOI: {research.doi}</span>
+            <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
+          </a>
+        )}
+      </div>
+    </article>
   );
 });
 
-ResearchCard.displayName = 'ResearchCard';
+ResearchCard.displayName = "ResearchCard";

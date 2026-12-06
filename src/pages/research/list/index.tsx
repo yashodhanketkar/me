@@ -1,11 +1,8 @@
-import { Stack } from '@mui/material';
-
-import { ErrorMessage } from '@/common/error';
-import type { Research } from '@/config/type';
-import { useGetResearchsQuery } from '@/context/services/researchService';
-
-import { ResearchCard } from './card';
-import { ResearchSkeleton } from './skeleton';
+import { ErrorMessage } from "@/common/error";
+import { useGetResearchsQuery } from "@/context/services/researchService";
+import { ResearchCard } from "./card";
+import { ResearchSkeleton } from "./skeleton";
+import { BreadcrumbGen } from "@/components/breadcrumbGen";
 
 const ResearchPage = () => {
   const { data, isLoading, isError } = useGetResearchsQuery(undefined, {
@@ -18,18 +15,25 @@ const ResearchPage = () => {
 
   if (isLoading) return <ResearchSkeleton />;
   if (isError) return <ErrorMessage />;
-  if (!data) return <ErrorMessage custom="No research found." />;
+  if (!data?.length) return <ErrorMessage custom="No research found." />;
 
-  return <ResearchList data={data} />;
-};
-
-const ResearchList = ({ data }: { data: Research[] }) => {
   return (
-    <Stack className="w-full justify-center items-center content-center space-y-6 px-4">
-      {data.map((researchWork: Research) => (
-        <ResearchCard research={researchWork} key={researchWork.id} />
-      ))}
-    </Stack>
+    <section className="max-w-5xl mx-auto px-6 py-12">
+      <BreadcrumbGen items={[{ title: "Home", url: "/" }, { title: "Publications" }]} />
+      <div className="mb-8">
+        <h1 className="text-3xl font-medium tracking-tight text-foreground">Publications</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Past peer-reviewed papers and conference publications in machine learning, healthcare
+          decision systems, and automation.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {data.map((researchWork) => (
+          <ResearchCard research={researchWork} key={researchWork.id} />
+        ))}
+      </div>
+    </section>
   );
 };
 
