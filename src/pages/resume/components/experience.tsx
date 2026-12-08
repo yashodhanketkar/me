@@ -1,8 +1,8 @@
 import { Briefcase } from "lucide-react";
-import { ErrorMessage } from "@/common/error";
+import { ErrorMessage } from "@/components/common/error";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Experience } from "@/config/type";
-import { useGetExperiencesQuery } from "@/context/services/resumeService";
+import { useGetExperiencesQuery } from "@/lib/services/resumeService";
 
 const ExperienceWrapper = ({ company, description, end, name, start }: Experience) => {
   return (

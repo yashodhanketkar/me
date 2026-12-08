@@ -28,8 +28,8 @@ const profileLinks: ProfileLinkType[] = [
 export const Hero = () => {
   return (
     <div className="max-w-3xl mx-auto py-16 text-center px-2 md:px-8 md:pt-48 md:pb-24 md:text-left">
-      <h1 className="text-4xl font-medium tracking-tight">Yashodhan Ketkar</h1>
-      <p className="my-3 text-lg text-muted-foreground">
+      <h1 className="text-4xl font-medium tracking-tight font-comf">Yashodhan Ketkar</h1>
+      <p className="my-3 text-lg text-muted-foreground font-comf">
         Web developer &amp; IT auditor specializing in FinTech cybersecurity.
       </p>
       <div className="flex items-center justify-center md:justify-start gap-2 mt-4 w-full">

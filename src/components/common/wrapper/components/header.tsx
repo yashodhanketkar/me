@@ -1,8 +1,11 @@
 import { SiteIcon } from "../icon";
-import { Navbar as DesktopNav } from "./navbar/bar";
-import { Navbar as MobileNav } from "./navbar/drawer";
+
 import { useIsMobile } from "@/hooks/useMediaQuery";
+import { lazy } from "react";
 import { Link } from "react-router-dom";
+
+const DesktopNav = lazy(() => import("./navbar/bar"));
+const MobileNav = lazy(() => import("./navbar/drawer"));
 
 export const Header = (): React.ReactElement => {
   const isMobile = useIsMobile();

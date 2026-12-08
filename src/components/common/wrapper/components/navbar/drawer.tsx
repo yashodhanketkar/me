@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ThemeSwitch } from "./theme";
 import { SiteIcon } from "../../icon";
 
-export const Navbar = () => {
+const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   const closeDrawer = () => setOpen(false);
@@ -23,12 +23,12 @@ export const Navbar = () => {
     <Drawer swipeDirection="right" open={open} onOpenChange={setOpen} showSwipeHandle>
       <DrawerTrigger
         render={
-          <Button variant="outline" size="icon">
+          <Button variant="outline" size="icon" aria-label="Open menu">
             <Menu />
           </Button>
         }
       />
-      <DrawerContent className="w-75 bg-muted/25 backdrop-blur-xl">
+      <DrawerContent className="w-75 bg-amber-50 dark:bg-emerald-950">
         <DrawerHeader>
           <DrawerTitle className="font-bold font-script text-2xl inline-flex gap-2 items-center">
             <SiteIcon />
@@ -54,3 +54,5 @@ export const Navbar = () => {
     </Drawer>
   );
 };
+
+export default Navbar;

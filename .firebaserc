@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "yashodhan-ketkar"
+  },
+  "targets": {
+    "yashodhan-ketkar": {
+      "hosting": {
+        "public": [
+          "yashodhan-ketkar"
+        ]
+      }
+    }
   }
 }

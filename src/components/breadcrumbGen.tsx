@@ -1,3 +1,4 @@
+import React from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,14 +20,14 @@ export const BreadcrumbGen = ({ items }: { items: BreadCrumbItem[] }) => {
       <BreadcrumbList>
         {items.map((item) =>
           item.url ? (
-            <>
+            <React.Fragment key={item.title}>
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link to={item.url} />}>{item.title}</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
-            </>
+            </React.Fragment>
           ) : (
-            <BreadcrumbItem>
+            <BreadcrumbItem key={item.title}>
               <BreadcrumbPage>{item.title}</BreadcrumbPage>
             </BreadcrumbItem>
           ),

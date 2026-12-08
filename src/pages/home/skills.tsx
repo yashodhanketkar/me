@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { useGetSkillsQuery } from "@/context/services/resumeService";
+import { useGetSkillsQuery } from "@/lib/services/resumeService";
 import { PlaceHolder, SectionCollapsible } from "./wrapper";
 
 export const Skills = () => {

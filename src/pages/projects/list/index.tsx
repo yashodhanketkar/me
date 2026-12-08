@@ -1,17 +1,11 @@
-import { ErrorMessage } from "@/common/error";
-import { useGetProjectsQuery } from "@/context/services/projectService";
+import { ErrorMessage } from "@/components/common/error";
+import { useGetProjectsQuery } from "@/lib/services/projectService";
 import { ProjectCard } from "./card";
 import { ProjectSkeleton } from "./skeleton";
 import { BreadcrumbGen } from "@/components/breadcrumbGen";
 
 const ProjectPage = () => {
-  const { data, isLoading, isError } = useGetProjectsQuery(undefined, {
-    selectFromResult: ({ data, isLoading, isError }) => ({
-      data,
-      isLoading,
-      isError,
-    }),
-  });
+  const { data, isLoading, isError } = useGetProjectsQuery();
 
   if (isLoading) return <ProjectSkeleton />;
   if (isError) return <ErrorMessage />;
