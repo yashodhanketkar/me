@@ -1,15 +1,13 @@
 import { useParams } from "react-router-dom";
-import { ErrorMessage } from "@/common/error";
+import { ErrorMessage } from "@/components/common/error";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetProjectQuery } from "@/context/services/projectService";
+import { useGetProjectQuery } from "@/lib/services/projectService";
 import { ProjectDetails } from "./card";
 
 const ProjectDetailPage = () => {
   const { id } = useParams();
 
-  const { data, isError, isLoading } = useGetProjectQuery(id as string, {
-    skip: !id,
-  });
+  const { data, isError, isLoading } = useGetProjectQuery(id!);
 
   if (isLoading) return <ProjectDetailSkeleton />;
   if (isError || !data) return <ErrorMessage />;

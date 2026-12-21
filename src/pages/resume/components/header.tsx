@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import ProfilePicture from "@/assets/photo.jpg";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 
@@ -63,7 +62,11 @@ export const ResumeHeader = () => {
     <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
       <div className="md:col-span-4 flex justify-center order-1 md:order-2">
         <div className="relative h-28 w-28 md:h-40 md:w-40 overflow-hidden rounded-full border-2 border-amber-500/30 dark:border-emerald-500/30 bg-muted shadow-sm">
-          <img src={ProfilePicture} alt="Yashodhan Ketkar" className="h-full w-full object-cover" />
+          <img
+            src="/images/photo.webp"
+            alt="Yashodhan Ketkar"
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
 

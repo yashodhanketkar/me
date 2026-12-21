@@ -37,7 +37,7 @@ export const Footer = () => {
               <SiteIcon />
               Yashodhan
             </div>
-            <span className="text-xs text-muted-foreground px-2">
+            <span className="text-xs text-muted-foreground px-2 font-comf">
               Web &amp; Cybersecurity Consultant
             </span>
           </div>
@@ -71,7 +71,7 @@ const SocialFactory = ({ label, link, app, iconpath }: Social) => {
       rel={app ? undefined : "noreferrer noopener nofollow"}
       className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
     >
-      <img src={iconpath} className="h-4 w-4 dark:invert" />
+      <img src={iconpath} alt={label} className="h-4 w-4 dark:invert" />
     </Link>
   );
 };

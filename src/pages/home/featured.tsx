@@ -1,5 +1,5 @@
-import { useGetProjectsQuery } from "@/context/services/projectService";
-import { useGetResearchsQuery } from "@/context/services/researchService";
+import { useGetProjectsQuery } from "@/lib/services/projectService";
+import { useGetResearchsQuery } from "@/lib/services/researchService";
 
 import { FeaturedElement } from "./wrapper";
 

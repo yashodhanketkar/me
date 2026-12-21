@@ -33,3 +33,7 @@ private/
 .scannerwork/
 sonar-project.properties
 Makefile
+
+# generated
+sitemap.xml
+robots.txt

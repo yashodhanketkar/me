@@ -1,17 +1,11 @@
-import { ErrorMessage } from "@/common/error";
-import { useGetResearchsQuery } from "@/context/services/researchService";
+import { ErrorMessage } from "@/components/common/error";
+import { useGetResearchsQuery } from "@/lib/services/researchService";
 import { ResearchCard } from "./card";
 import { ResearchSkeleton } from "./skeleton";
 import { BreadcrumbGen } from "@/components/breadcrumbGen";
 
 const ResearchPage = () => {
-  const { data, isLoading, isError } = useGetResearchsQuery(undefined, {
-    selectFromResult: ({ data, isLoading, isError }) => ({
-      data,
-      isLoading,
-      isError,
-    }),
-  });
+  const { data, isLoading, isError } = useGetResearchsQuery();
 
   if (isLoading) return <ResearchSkeleton />;
   if (isError) return <ErrorMessage />;

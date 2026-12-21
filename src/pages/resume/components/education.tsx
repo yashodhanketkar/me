@@ -1,9 +1,9 @@
 import { GraduationCap } from "lucide-react";
-import { ErrorMessage } from "@/common/error";
+import { ErrorMessage } from "@/components/common/error";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Education } from "@/config/type";
-import { useGetEducationsQuery } from "@/context/services/resumeService";
+import { useGetEducationsQuery } from "@/lib/services/resumeService";
 
 const EducationWrapper = ({ degree, end, grades, heading, unviersity }: Education) => {
   return (

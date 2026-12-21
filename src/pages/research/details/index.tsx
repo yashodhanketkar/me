@@ -1,15 +1,13 @@
 import { useParams } from "react-router-dom";
-import { ErrorMessage } from "@/common/error";
+import { ErrorMessage } from "@/components/common/error";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetResearchQuery } from "@/context/services/researchService";
+import { useGetResearchQuery } from "@/lib/services/researchService";
 import { ResearchDetails } from "./card";
 
 const ResearchDetailPage = () => {
   const { id } = useParams();
 
-  const { data, isLoading, isError } = useGetResearchQuery(id as string, {
-    skip: !id,
-  });
+  const { data, isLoading, isError } = useGetResearchQuery(id!);
 
   if (!id) return <ErrorMessage custom="Research id not found." />;
   if (isLoading) return <ResearchDetailSkeleton />;

@@ -9,25 +9,32 @@ export const ProjectSkeleton = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="rounded-xl border border-border/80 p-5 space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <Skeleton className="h-6 w-44 rounded-md" />
-              <Skeleton className="h-4 w-20 rounded-md" />
-            </div>
-
-            <div className="space-y-2">
-              <Skeleton className="h-4 w-full rounded-md" />
-              <Skeleton className="h-4 w-4/5 rounded-md" />
-            </div>
-
-            <div className="pt-3 border-t border-border/80 flex items-center justify-between">
-              <Skeleton className="h-4 w-20 rounded-md" />
-              <Skeleton className="h-8 w-20 rounded-lg" />
-            </div>
-          </div>
-        ))}
+        <ProjectSkeletonCard />
+        <ProjectSkeletonCard />
+        <ProjectSkeletonCard />
+        <ProjectSkeletonCard />
       </div>
     </section>
+  );
+};
+
+export const ProjectSkeletonCard = () => {
+  return (
+    <div className="rounded-xl border border-border/80 p-5 space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <Skeleton className="h-6 w-44 rounded-md" />
+        <Skeleton className="h-4 w-20 rounded-md" />
+      </div>
+
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-full rounded-md" />
+        <Skeleton className="h-4 w-4/5 rounded-md" />
+      </div>
+
+      <div className="pt-3 border-t border-border/80 flex items-center justify-between">
+        <Skeleton className="h-4 w-20 rounded-md" />
+        <Skeleton className="h-8 w-20 rounded-lg" />
+      </div>
+    </div>
   );
 };

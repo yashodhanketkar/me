@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { Wrench } from "lucide-react";
-import { ErrorMessage } from "@/common/error";
+import { ErrorMessage } from "@/components/common/error";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetSkillsQuery } from "@/context/services/resumeService";
+import { useGetSkillsQuery } from "@/lib/services/resumeService";
 
 type SkillMap = Record<string, string[]>;
 type SkillItem = {

@@ -9,7 +9,7 @@ import {
 import { navs, type nav } from "./navs";
 import { ThemeDropDown } from "./theme";
 
-export const Navbar = () => {
+const Navbar = () => {
   return (
     <div className="inline-flex gap-1 items-center">
       <NavigationMenu>
@@ -34,3 +34,5 @@ const NavFactory = ({ name, link }: nav) => {
     </NavigationMenuItem>
   );
 };
+
+export default Navbar;
